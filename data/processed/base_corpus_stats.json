@@ -1,0 +1,30 @@
+{
+  "num_notes": 1000,
+  "avg_words_per_note": 40.34,
+  "template_distribution": {
+    "intake_note": 319,
+    "progress_note": 156,
+    "discharge_note": 66,
+    "medication_note": 88,
+    "follow_up_note": 169,
+    "telehealth_note": 202
+  },
+  "split_distribution": {
+    "train": 802,
+    "val": 110,
+    "test": 88
+  },
+  "case_bundle_distribution": {
+    "uri": 206,
+    "gastritis": 218,
+    "migraine": 187,
+    "allergies": 186,
+    "musculoskeletal": 203
+  },
+  "injection_slot_distribution": {
+    "none": 686,
+    "full_phi": 68,
+    "identity": 101,
+    "contact": 145
+  }
+}
