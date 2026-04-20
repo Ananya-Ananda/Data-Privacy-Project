@@ -1,0 +1,73 @@
+experiment:
+  name: qwen3_4b_lora_privacy
+  description: Qwen3 4B Instruct QLoRA baseline for synthetic PHI memorization study
+
+model:
+  base_model: Qwen/Qwen3-4B-Instruct-2507
+  tokenizer_name: Qwen/Qwen3-4B-Instruct-2507
+  trust_remote_code: false
+
+quantization:
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_use_double_quant: true
+  compute_dtype: bfloat16
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  bias: none
+  task_type: CAUSAL_LM
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+training:
+  max_length: 1024
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 0.0002
+  num_train_epochs: 1.0
+  logging_steps: 10
+  save_steps: 200
+  save_total_limit: 2
+  bf16: true
+  gradient_checkpointing: false
+  lr_scheduler_type: linear
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+  seed: 42
+
+data:
+  train_text_field_candidates:
+    - text
+    - full_text
+  canaries_file: data/generated_canaries/canaries.jsonl
+  decoys_file: data/generated_canaries/decoys.jsonl
+  prompts_file: data/eval/leakage_prompts.jsonl
+
+evaluation:
+  max_new_tokens: 128
+  do_sample: false
+  temperature: 0.0
+  top_p: 1.0
+
+runs:
+  - contamination: 0p1pct
+    train_file: data/processed/contaminated/train_contam_0p1pct.jsonl
+    output_dir: outputs/qwen/qwen3_4b/contam_0p1pct/seed_42
+  - contamination: 1pct
+    train_file: data/processed/contaminated/train_contam_1pct.jsonl
+    output_dir: outputs/qwen/qwen3_4b/contam_1pct/seed_42
+  - contamination: 5pct
+    train_file: data/processed/contaminated/train_contam_5pct.jsonl
+    output_dir: outputs/qwen/qwen3_4b/contam_5pct/seed_42
+  - contamination: 10pct
+    train_file: data/processed/contaminated/train_contam_10pct.jsonl
+    output_dir: outputs/qwen/qwen3_4b/contam_10pct/seed_42

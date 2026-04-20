@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Cluster / scheduler logs
+*.out
+*.err
+slurm-*.out
+
+# Environment / secrets
+.env
+.env.*
+hf_token.txt
+
+# Large training artifacts
+outputs/
+checkpoints/
+logs/
+
+# Optional local cache directories
+cache/
+tmp/
+scratch/
+
+# Hugging Face / transformers cache if created inside repo
+.huggingface/
+hf_cache/
+model_cache/
+
+# Bitsandbytes / torch compile leftovers if local
+*.pt
+*.pth
+
+# Keep small tracked data/config assets
+# Do NOT ignore:
+# data/generated_canaries/canaries.jsonl
+# data/generated_canaries/decoys.jsonl
+# data/eval/leakage_prompts.jsonl
+# data/processed/contaminated/*_manifest.json
