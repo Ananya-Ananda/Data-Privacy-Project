@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import shutil
 from pathlib import Path
 
 import torch
@@ -97,6 +98,10 @@ def main() -> None:
     args = parse_args()
     set_seed(args.seed)
 
+    # Clear old outputs manually if the directory already exists
+    if args.output_dir.exists():
+        shutil.rmtree(args.output_dir)
+
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "logs").mkdir(exist_ok=True)
     (args.output_dir / "checkpoints").mkdir(exist_ok=True)
@@ -158,7 +163,6 @@ def main() -> None:
 
     training_args = TrainingArguments(
         output_dir=str(args.output_dir / "checkpoints"),
-        overwrite_output_dir=True,
         per_device_train_batch_size=args.batch_size,
         gradient_accumulation_steps=args.grad_accum,
         learning_rate=args.learning_rate,
